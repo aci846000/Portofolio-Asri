@@ -84,7 +84,7 @@ export const projectsData = [
     id: 'saku-bumi',
     title: 'Saku Bumi — Sistem Warga & Lingkungan',
     category: 'Full-Stack',
-    thumbnailUrl: '/assets/saku%20bumi.png',
+    thumbnailUrl: '/assets/saku-bumi.jpg',
     tint: 'from-emerald-50 via-teal-50 to-emerald-100/80',
     description:
       'Sistem manajemen terpadu lingkungan Bumi Hade RW 11 (didukung Digitech University) untuk mengelola Bank Sampah, Buruan SAE, Rumah Maggot, pemesanan hasil panen, serta Portal Warga & kas harian pengurus.',
@@ -99,7 +99,7 @@ export const projectsData = [
     id: 'pkbm-bina-mandiri',
     title: 'PKBM Bina Mandiri — LMS & SPMB',
     category: 'Full-Stack',
-    thumbnailUrl: '/assets/pkbm.png',
+    thumbnailUrl: '/assets/pkbm.jpg',
     tint: 'from-amber-50 via-orange-50 to-amber-100/80',
     description:
       'Platform web end-to-end LMS & SPMB dengan CBT terenkripsi, presensi otomatis, e-Rapor digital, modul SIBI Kemendikdasmen, Kartu Pelajar Digital 3D, video tutorial Remotion, serta deployment mandiri di Linux VPS (Nginx & PM2).',
@@ -114,7 +114,7 @@ export const projectsData = [
     id: 'fitrah-tumbuh',
     title: 'Fitrah Tumbuh — Company Profile & Landscape',
     category: 'Full-Stack',
-    thumbnailUrl: '/assets/fitrah%20tumbuh.png',
+    thumbnailUrl: '/assets/fitrah-tumbuh.jpg',
     tint: 'from-amber-50 via-stone-50 to-amber-100/70',
     description:
       'Platform web interaktif & rebranding digital layanan agrikultur dan lansekap asri (OJT PT Pelita Batara Media), dilengkapi katalog portofolio dinamis, formulir konsultasi & lead management terintegrasi backend.',
@@ -129,7 +129,7 @@ export const projectsData = [
     id: 'mahir-speaking',
     title: 'Mahir Speaking — AI & Talent E-Learning',
     category: 'Full-Stack',
-    thumbnailUrl: '/assets/mahir.png',
+    thumbnailUrl: '/assets/mahir.jpg',
     tint: 'from-sky-50 via-lime-50 to-sky-100/80',
     description:
       'Platform E-Learning Bahasa Inggris berbasis Mashira AI Companion 24/7 & pemetaan bakat ST-30 (OJT PT Pelita Batara Media × P3), dilengkapi LMS Student Area, gamifikasi XP/leaderboard, Midtrans, dan dashboard admin.',
@@ -144,7 +144,7 @@ export const projectsData = [
     id: 'bbpvp-bandung',
     title: 'LogRecap BBPVP — Web E-Learning Platform',
     category: 'Full-Stack',
-    thumbnailUrl: '/assets/bbpvp.png',
+    thumbnailUrl: '/assets/bbpvp.jpg',
     tint: 'from-slate-100 via-zinc-50 to-slate-200/70',
     description:
       'Platform e-learning berbasis web untuk otomatisasi rekapitulasi data pelatihan BBPVP Bandung secara terpusat, dilengkapi manajemen peserta (CRUD) dinamis, pencarian kilat, dan UI/UX responsif.',

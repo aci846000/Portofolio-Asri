@@ -1,13 +1,14 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, lazy, Suspense } from 'react';
 import StatusBar from './components/StatusBar';
 import HomeScreen from './components/HomeScreen';
 import DesktopOS from './components/DesktopOS';
-import ProjectsApp from './components/apps/ProjectsApp';
-import CertificatesApp from './components/apps/CertificatesApp';
-import HobbiesApp from './components/apps/HobbiesApp';
-import AboutModal from './components/apps/AboutModal';
-import ContactModal from './components/apps/ContactModal';
-import CVModal from './components/apps/CVModal';
+
+const ProjectsApp = lazy(() => import('./components/apps/ProjectsApp'));
+const CertificatesApp = lazy(() => import('./components/apps/CertificatesApp'));
+const HobbiesApp = lazy(() => import('./components/apps/HobbiesApp'));
+const AboutModal = lazy(() => import('./components/apps/AboutModal'));
+const ContactModal = lazy(() => import('./components/apps/ContactModal'));
+const CVModal = lazy(() => import('./components/apps/CVModal'));
 
 export default function App() {
   const [activeApp, setActiveApp] = useState(null); // null = Home / Desktop
@@ -114,37 +115,39 @@ export default function App() {
             />
           )}
 
-          {activeApp === 'project' && (
-            <ProjectsApp
-              onBack={() => setActiveApp(null)}
-              onShowToast={showToast}
-            />
-          )}
+          <Suspense fallback={null}>
+            {activeApp === 'project' && (
+              <ProjectsApp
+                onBack={() => setActiveApp(null)}
+                onShowToast={showToast}
+              />
+            )}
 
-          {activeApp === 'sertifikat' && (
-            <CertificatesApp onBack={() => setActiveApp(null)} />
-          )}
+            {activeApp === 'sertifikat' && (
+              <CertificatesApp onBack={() => setActiveApp(null)} />
+            )}
 
-          {activeApp === 'hobi' && (
-            <HobbiesApp onBack={() => setActiveApp(null)} />
-          )}
+            {activeApp === 'hobi' && (
+              <HobbiesApp onBack={() => setActiveApp(null)} />
+            )}
 
-          {activeApp === 'about' && (
-            <AboutModal
-              onBack={() => setActiveApp(null)}
-              onOpenProjects={() => setActiveApp('project')}
-            />
-          )}
+            {activeApp === 'about' && (
+              <AboutModal
+                onBack={() => setActiveApp(null)}
+                onOpenProjects={() => setActiveApp('project')}
+              />
+            )}
 
-          {activeApp === 'cv' && <CVModal onBack={() => setActiveApp(null)} />}
+            {activeApp === 'cv' && <CVModal onBack={() => setActiveApp(null)} />}
 
-          {activeApp === 'contact' && (
-            <ContactModal
-              onBack={() => setActiveApp(null)}
-              onShowToast={showToast}
-              onExternalLink={handleExternalLink}
-            />
-          )}
+            {activeApp === 'contact' && (
+              <ContactModal
+                onBack={() => setActiveApp(null)}
+                onShowToast={showToast}
+                onExternalLink={handleExternalLink}
+              />
+            )}
+          </Suspense>
         </div>
       </div>
     </main>

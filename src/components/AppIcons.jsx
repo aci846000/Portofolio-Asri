@@ -256,7 +256,7 @@ export const APP_META = {
     id: 'about',
     label: 'Tentang',
     icon: User,
-    image: '/assets/icon-tentang.png?v=2',
+    image: '/assets/icon-tentang.jpg',
     gradient: 'from-[#FFFFFF] to-[#F5F5F7]',
   },
   contact: {
@@ -336,6 +336,7 @@ export function SquircleIcon({ appId, size = 'md', showExternalBadge = true, use
         <img
           src={meta.image}
           alt={meta.label}
+          decoding="async"
           className="w-full h-full object-cover"
         />
       </div>

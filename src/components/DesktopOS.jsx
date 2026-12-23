@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, lazy, Suspense } from 'react';
 import {
   Wifi,
   BatteryCharging,
@@ -25,12 +25,12 @@ import {
 import { SquircleIcon, TikTokIcon } from './AppIcons';
 import { useWibClock } from './StatusBar';
 import { profileData, socialLinks } from '../data/portfolioData';
-import ProjectsApp from './apps/ProjectsApp';
-import CertificatesApp from './apps/CertificatesApp';
-import HobbiesApp from './apps/HobbiesApp';
-import AboutModal from './apps/AboutModal';
-import ContactModal from './apps/ContactModal';
-import CVModal from './apps/CVModal';
+const ProjectsApp = lazy(() => import('./apps/ProjectsApp'));
+const CertificatesApp = lazy(() => import('./apps/CertificatesApp'));
+const HobbiesApp = lazy(() => import('./apps/HobbiesApp'));
+const AboutModal = lazy(() => import('./apps/AboutModal'));
+const ContactModal = lazy(() => import('./apps/ContactModal'));
+const CVModal = lazy(() => import('./apps/CVModal'));
 
 export default function DesktopOS({
   activeApp,
@@ -451,37 +451,39 @@ export default function DesktopOS({
 
                 {/* Active App Content (Unchanged Section Content) */}
                 <div className="flex-1 flex flex-col overflow-hidden bg-[#F5F5F7]">
-                  {activeApp === 'project' && (
-                    <ProjectsApp
-                      onBack={() => setActiveApp(null)}
-                      onShowToast={onShowToast}
-                      hideHeader
-                    />
-                  )}
-                  {activeApp === 'sertifikat' && (
-                    <CertificatesApp onBack={() => setActiveApp(null)} hideHeader />
-                  )}
-                  {activeApp === 'hobi' && (
-                    <HobbiesApp onBack={() => setActiveApp(null)} hideHeader />
-                  )}
-                  {activeApp === 'about' && (
-                    <AboutModal
-                      onBack={() => setActiveApp(null)}
-                      onOpenProjects={() => setActiveApp('project')}
-                      hideHeader
-                    />
-                  )}
-                  {activeApp === 'contact' && (
-                    <ContactModal
-                      onBack={() => setActiveApp(null)}
-                      onShowToast={onShowToast}
-                      onExternalLink={onExternalLink}
-                      hideHeader
-                    />
-                  )}
-                  {activeApp === 'cv' && (
-                    <CVModal onBack={() => setActiveApp(null)} hideHeader />
-                  )}
+                  <Suspense fallback={null}>
+                    {activeApp === 'project' && (
+                      <ProjectsApp
+                        onBack={() => setActiveApp(null)}
+                        onShowToast={onShowToast}
+                        hideHeader
+                      />
+                    )}
+                    {activeApp === 'sertifikat' && (
+                      <CertificatesApp onBack={() => setActiveApp(null)} hideHeader />
+                    )}
+                    {activeApp === 'hobi' && (
+                      <HobbiesApp onBack={() => setActiveApp(null)} hideHeader />
+                    )}
+                    {activeApp === 'about' && (
+                      <AboutModal
+                        onBack={() => setActiveApp(null)}
+                        onOpenProjects={() => setActiveApp('project')}
+                        hideHeader
+                      />
+                    )}
+                    {activeApp === 'contact' && (
+                      <ContactModal
+                        onBack={() => setActiveApp(null)}
+                        onShowToast={onShowToast}
+                        onExternalLink={onExternalLink}
+                        hideHeader
+                      />
+                    )}
+                    {activeApp === 'cv' && (
+                      <CVModal onBack={() => setActiveApp(null)} hideHeader />
+                    )}
+                  </Suspense>
                 </div>
 
                 {/* Bottom Finder Status Bar */}
