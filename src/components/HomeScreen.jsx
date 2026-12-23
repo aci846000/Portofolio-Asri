@@ -19,12 +19,7 @@ export default function HomeScreen({ onOpenApp, onExternalLink }) {
     { id: 'sertifikat', label: 'Sertifikat', type: 'internal' },
     { id: 'hobi', label: 'Hobi', type: 'internal' },
     { id: 'about', label: 'Tentang', type: 'internal' },
-    {
-      id: 'contact',
-      label: 'Gmail',
-      type: 'mailto',
-      url: `mailto:${profileData.email}`,
-    },
+    { id: 'contact', label: 'Gmail', type: 'external', link: socialLinks.gmail },
     { id: 'instagram', label: 'Instagram', type: 'external', link: socialLinks.instagram },
     { id: 'tiktok', label: 'TikTok', type: 'external', link: socialLinks.tiktok },
     { id: 'github', label: 'GitHub', type: 'external', link: socialLinks.github },
@@ -165,8 +160,6 @@ export default function HomeScreen({ onOpenApp, onExternalLink }) {
                   onClick={() => {
                     if (app.type === 'internal') {
                       onOpenApp(app.id);
-                    } else if (app.type === 'mailto') {
-                      window.location.href = app.url;
                     } else {
                       onExternalLink(app.link);
                     }

@@ -1,6 +1,6 @@
 import React from 'react';
 import { User, Home, Mail } from 'lucide-react';
-import { profileData } from '../data/portfolioData';
+import { socialLinks } from '../data/portfolioData';
 
 export default function DockBar({ activeApp, onOpenAbout, onGoHome, onOpenContact }) {
   const isHome = activeApp === null;
@@ -44,8 +44,16 @@ export default function DockBar({ activeApp, onOpenAbout, onGoHome, onOpenContac
           <span>Home</span>
         </button>
 
-        <a
-          href={`mailto:${profileData.email}`}
+        <button
+          type="button"
+          onClick={() => {
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            if (isMobile) {
+              window.location.href = `mailto:${socialLinks.gmail.handle}`;
+            } else {
+              window.open(socialLinks.gmail.url, '_blank', 'noopener,noreferrer');
+            }
+          }}
           className={`os-press relative z-10 flex-1 flex flex-col items-center justify-center gap-0.5 rounded-2xl py-1.5 text-[11px] font-medium transition-colors ${
             isHome
               ? 'text-[#1D1D1F]/85 hover:bg-white/40'
@@ -54,7 +62,7 @@ export default function DockBar({ activeApp, onOpenAbout, onGoHome, onOpenContac
         >
           <Mail className="w-4 h-4 stroke-[2]" />
           <span>Gmail</span>
-        </a>
+        </button>
       </nav>
     </div>
   );

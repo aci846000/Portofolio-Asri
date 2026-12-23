@@ -35,6 +35,11 @@ export default function App() {
       return;
     }
 
+    if (linkObj.id === 'gmail') {
+      window.location.href = `mailto:${linkObj.handle}`;
+      return;
+    }
+
     if (linkObj.appUrl) {
       let openedApp = false;
       const markOpened = () => {
