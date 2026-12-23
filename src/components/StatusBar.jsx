@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Wifi, BatteryCharging, BatteryFull } from 'lucide-react';
+import { Wifi } from 'lucide-react';
 
 export function useWibClock() {
   const [timeWIB, setTimeWIB] = useState('');
@@ -41,7 +41,7 @@ export default function StatusBar({ onBatteryClick, batterySaver, lightText = tr
         <span className="text-[10px] font-medium opacity-85">WIB</span>
       </div>
 
-      {/* Right: Signal, Wi-Fi, Interactive Battery */}
+      {/* Right: Signal & Wi-Fi */}
       <div className="flex items-center gap-2">
         <div className="flex items-end gap-[2px] h-2.5" title="Sinyal 5G Penuh">
           <span className={`w-[2.5px] h-1 ${barBg} rounded-full`} />
@@ -51,22 +51,6 @@ export default function StatusBar({ onBatteryClick, batterySaver, lightText = tr
         </div>
 
         <Wifi className="w-3.5 h-3.5 stroke-[2.2]" />
-
-        <button
-          type="button"
-          onClick={onBatteryClick}
-          title="Klik untuk info baterai"
-          className={`flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium transition-colors ${
-            lightText ? 'bg-white/20 hover:bg-white/30' : 'bg-black/[0.06] hover:bg-black/10'
-          }`}
-        >
-          {batterySaver ? (
-            <BatteryCharging className="w-3.5 h-3.5 text-[#34C759] stroke-[2.2]" />
-          ) : (
-            <BatteryFull className="w-3.5 h-3.5 stroke-[2.2]" />
-          )}
-          <span className="tabular-nums">{batterySaver ? '100%' : '98%'}</span>
-        </button>
       </div>
     </header>
   );

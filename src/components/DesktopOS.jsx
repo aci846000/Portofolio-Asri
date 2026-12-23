@@ -1,8 +1,6 @@
 import React, { useState, useRef, lazy, Suspense } from 'react';
 import {
   Wifi,
-  BatteryCharging,
-  BatteryFull,
   ArrowUpRight,
   X,
   Folder,
@@ -156,21 +154,6 @@ export default function DesktopOS({
 
         <div className="flex items-center gap-3 font-medium">
           <Wifi className="w-3.5 h-3.5 text-white/90" />
-          <button
-            type="button"
-            onClick={onBatteryClick}
-            className="flex items-center gap-1 hover:bg-white/10 px-1.5 py-0.5 rounded transition-colors"
-            title="Klik untuk info baterai"
-          >
-            {batterySaver ? (
-              <BatteryCharging className="w-3.5 h-3.5 text-[#30D158]" />
-            ) : (
-              <BatteryFull className="w-3.5 h-3.5 text-white/90" />
-            )}
-            <span className="text-[11px] tabular-nums">
-              {batterySaver ? '100%' : '98%'}
-            </span>
-          </button>
           <span className="text-[12px] font-medium tabular-nums">
             {timeWIB} WIB
           </span>
