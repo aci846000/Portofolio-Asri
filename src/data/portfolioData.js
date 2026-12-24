@@ -16,6 +16,17 @@ export const profileData = {
   email: 'hartiniasri32@gmail.com',
   // Simpan file PDF CV kamu di public/assets/cv.pdf
   cvUrl: '/assets/cv.pdf',
+  // Slot foto widget di tampilan Desktop/iPad (kosongkan '' jika belum ada gambar)
+  desktopPhotos: [
+    { id: 'photo-1', label: 'Kotak Besar 1', imageUrl: '/assets/seventeen.jpg' },
+    { id: 'photo-2', label: 'Kotak Setengah 1', imageUrl: '/assets/wannaone.jpg' },
+    { id: 'photo-3', label: 'Kotak Setengah 2', imageUrl: '/assets/cortis.jpg' },
+    { id: 'photo-4', label: 'Kotak Besar 2', imageUrl: '/assets/1.jpg' },
+    { id: 'photo-5', label: 'Kotak Besar 3', imageUrl: '/assets/2.jpg' },
+    { id: 'photo-6', label: 'Kotak Besar 4', imageUrl: '/assets/3.jpg' },
+    { id: 'photo-7', label: 'Persegi Panjang 1', imageUrl: '/assets/eyes-girl.jpg' },
+    { id: 'photo-8', label: 'Persegi Panjang 2', imageUrl: '/assets/eyes-boy.jpg' },
+  ],
   // Isi dengan URL foto asli atau path lokal (misal '/assets/foto.jpeg'),
   // biarkan kosong ('') untuk menggunakan avatar ilustrasi bawaan.
   avatarUrl: '/assets/foto.jpeg',

@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { FileText, FolderKanban, Code2, Layers } from 'lucide-react';
 import AvatarIllustration from './AvatarIllustration';
+import BentoCollage from './BentoCollage';
 import { SquircleIcon } from './AppIcons';
 import TechBadgeGrid from './TechBadgeGrid';
 import {
@@ -11,8 +12,17 @@ import {
 } from '../data/portfolioData';
 
 export default function HomeScreen({ onOpenApp, onExternalLink }) {
-  const scrollRef = useRef(null);
   const [activePage, setActivePage] = useState(0);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragRef = useRef({
+    active: false,
+    x: 0,
+    y: 0,
+    locked: null,
+    time: 0,
+    didDrag: false,
+  });
 
   const page1Apps = [
     { id: 'project', label: 'Project', type: 'internal' },
@@ -25,35 +35,115 @@ export default function HomeScreen({ onOpenApp, onExternalLink }) {
     { id: 'github', label: 'GitHub', type: 'external', link: socialLinks.github },
   ];
 
-  const handleScroll = () => {
-    const el = scrollRef.current;
-    if (!el || el.clientWidth === 0) return;
-    const page = Math.round(el.scrollLeft / el.clientWidth);
-    if (page !== activePage) {
-      setActivePage(page);
+  const wheelLockRef = useRef(0);
+
+  const handlePointerDown = (e) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    dragRef.current = {
+      active: true,
+      x: e.clientX,
+      y: e.clientY,
+      locked: null,
+      time: Date.now(),
+      didDrag: false,
+      pointerId: e.pointerId,
+    };
+  };
+
+  const handlePointerMove = (e) => {
+    if (!dragRef.current.active) return;
+    const dx = e.clientX - dragRef.current.x;
+    const dy = e.clientY - dragRef.current.y;
+
+    if (dragRef.current.locked === null) {
+      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+        dragRef.current.locked = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        if (dragRef.current.locked === 'x') {
+          dragRef.current.didDrag = true;
+          setIsDragging(true);
+          try {
+            e.currentTarget.setPointerCapture(e.pointerId);
+          } catch {}
+        }
+      }
+    }
+
+    if (dragRef.current.locked === 'x') {
+      const atEdge = (activePage === 0 && dx > 0) || (activePage === 1 && dx < 0);
+      setDragOffset(atEdge ? dx * 0.28 : dx);
+    }
+  };
+
+  const handlePointerEnd = (e) => {
+    if (!dragRef.current.active) return;
+    if (dragRef.current.locked === 'x') {
+      const elapsed = Date.now() - dragRef.current.time;
+      const velocity = Math.abs(dragOffset) / Math.max(elapsed, 1);
+      if (dragOffset < -35 || (dragOffset < -14 && velocity > 0.3)) {
+        setActivePage(1);
+      } else if (dragOffset > 35 || (dragOffset > 14 && velocity > 0.3)) {
+        setActivePage(0);
+      }
+      try {
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        }
+      } catch {}
+    }
+    dragRef.current.active = false;
+    dragRef.current.locked = null;
+    setDragOffset(0);
+    setIsDragging(false);
+  };
+
+  const handleWheel = (e) => {
+    const now = Date.now();
+    if (now - wheelLockRef.current < 350) return;
+    if (Math.abs(e.deltaX) > 22 && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      if (e.deltaX > 0 && activePage === 0) {
+        wheelLockRef.current = now;
+        setActivePage(1);
+      } else if (e.deltaX < 0 && activePage === 1) {
+        wheelLockRef.current = now;
+        setActivePage(0);
+      }
+    }
+  };
+
+  const handleClickCapture = (e) => {
+    if (dragRef.current.didDrag) {
+      e.preventDefault();
+      e.stopPropagation();
+      dragRef.current.didDrag = false;
     }
   };
 
   const goToPage = (pageIdx) => {
-    const el = scrollRef.current;
-    if (!el) return;
-    el.scrollTo({
-      left: pageIdx * el.clientWidth,
-      behavior: 'smooth',
-    });
+    setDragOffset(0);
+    setIsDragging(false);
     setActivePage(pageIdx);
   };
 
   return (
-    <div className="flex-1 flex flex-col overflow-hidden">
-      {/* Swipeable Horizontal Pages Container */}
+    <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+      {/* Smooth GPU-Accelerated Swipeable Pages Container */}
       <div
-        ref={scrollRef}
-        onScroll={handleScroll}
-        className="flex-1 flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
+        onWheel={handleWheel}
+        onClickCapture={handleClickCapture}
+        style={{
+          transform: `translate3d(calc(-${activePage * 100}% + ${dragOffset}px), 0, 0)`,
+          transition: isDragging
+            ? 'none'
+            : 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
+        }}
+        className="flex-1 min-h-0 flex will-change-transform touch-pan-y select-none [&_img]:pointer-events-none"
       >
-        {/* PAGE 1: Hero Widget + 2-Col Widgets + 4-Col App Grid */}
-        <div className="w-full shrink-0 snap-center px-4 pt-2 pb-1 flex flex-col justify-between gap-3.5 overflow-y-auto no-scrollbar">
+        {/* PAGE 1: Hero Widget + 2-Col Widgets + 4-Col App Grid + Bento Collage */}
+        <div className="w-full h-full shrink-0 px-4 pt-2 pb-3 flex flex-col gap-3.5 overflow-y-auto no-scrollbar">
           {/* Top Full-Width Hero Section (No Box) */}
           <section
             onClick={() => onOpenApp('about')}
@@ -174,23 +264,28 @@ export default function HomeScreen({ onOpenApp, onExternalLink }) {
               ))}
             </div>
           </section>
+
+          {/* Bento Photo Collage + Pink Calendar (Slide 1) */}
+          <section aria-label="Kolase Widget" className="pt-1 pb-2">
+            <BentoCollage compact />
+          </section>
         </div>
 
         {/* PAGE 2: LANGUAGES & WEB, TOOLS, FRAMEWORKS & STACK */}
-        <div className="w-full shrink-0 snap-center px-4 pt-2 pb-2 overflow-y-auto no-scrollbar">
+        <div className="w-full h-full shrink-0 px-4 pt-2 pb-3 overflow-y-auto no-scrollbar">
           <TechBadgeGrid />
         </div>
       </div>
 
       {/* Page Dots Indicator (• •) */}
-      <div className="flex items-center justify-center gap-2 py-2.5">
+      <div className="shrink-0 flex items-center justify-center gap-2 py-2.5">
         {[0, 1].map((idx) => (
           <button
             key={idx}
             type="button"
             onClick={() => goToPage(idx)}
             aria-label={`Halaman ${idx + 1}`}
-            className={`h-1.5 rounded-full transition-all ${
+            className={`h-1.5 rounded-full transition-all duration-300 ${
               activePage === idx ? 'w-4 bg-white' : 'w-1.5 bg-white/40'
             }`}
           />

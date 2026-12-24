@@ -343,6 +343,10 @@ export function SquircleIcon({ appId, size = 'md', showExternalBadge = true, use
     );
   }
 
+  if (useMacNative && meta.kind === 'pdf') {
+    return <MacPdfIcon className={nativeSizeClass} />;
+  }
+
   if (useMacNative && meta.kind === 'folder') {
     return <MacFolderIcon className={nativeSizeClass} />;
   }

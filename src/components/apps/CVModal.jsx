@@ -46,12 +46,12 @@ export default function CVModal({ onBack, hideHeader = false }) {
             <p className="text-[10px] text-[#222222] mt-0.5">
               Portofolio:{' '}
               <a
-                href="https://p2026-five.vercel.app/"
+                href="http://portofolio-asri.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline"
+                className="underline text-[#0066CC]"
               >
-                https://p2026-five.vercel.app/
+                http://portofolio-asri.vercel.app/
               </a>{' '}
               | LinkedIn: linkedin.com/in/asri-hartini | GitHub: github.com/aci846000
             </p>

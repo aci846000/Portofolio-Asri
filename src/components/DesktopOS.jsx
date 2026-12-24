@@ -30,6 +30,84 @@ const AboutModal = lazy(() => import('./apps/AboutModal'));
 const ContactModal = lazy(() => import('./apps/ContactModal'));
 const CVModal = lazy(() => import('./apps/CVModal'));
 
+function CalendarWidget() {
+  const today = new Date();
+  const [viewDate, setViewDate] = useState(
+    () => new Date(today.getFullYear(), today.getMonth(), 1)
+  );
+
+  const year = viewDate.getFullYear();
+  const month = viewDate.getMonth();
+  const monthLabel = new Intl.DateTimeFormat('id-ID', {
+    month: 'long',
+    year: 'numeric',
+  }).format(viewDate);
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const dayNames = ['M', 'S', 'S', 'R', 'K', 'J', 'S'];
+
+  const cells = [];
+  for (let i = 0; i < firstDay; i++) cells.push(null);
+  for (let d = 1; d <= daysInMonth; d++) cells.push(d);
+
+  const isCurrentMonth =
+    today.getFullYear() === year && today.getMonth() === month;
+
+  return (
+    <div className="w-full px-1 py-1 text-white select-none">
+      <div className="flex items-center justify-between gap-1 mb-2.5">
+        <button
+          type="button"
+          onClick={() => setViewDate(new Date(year, month - 1, 1))}
+          aria-label="Bulan sebelumnya"
+          className="p-0.5 text-[#F9D5E5]/80 hover:text-white transition-colors shrink-0"
+        >
+          <ChevronLeft className="w-3.5 h-3.5 stroke-[1.75]" />
+        </button>
+        <span className="whitespace-nowrap text-[10.5px] xl:text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#FDE8F0] drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
+          {monthLabel}
+        </span>
+        <button
+          type="button"
+          onClick={() => setViewDate(new Date(year, month + 1, 1))}
+          aria-label="Bulan berikutnya"
+          className="p-0.5 text-[#F9D5E5]/80 hover:text-white transition-colors shrink-0"
+        >
+          <ChevronRight className="w-3.5 h-3.5 stroke-[1.75]" />
+        </button>
+      </div>
+
+      <div className="grid grid-cols-7 gap-y-1 text-center text-[9.5px] xl:text-[10px]">
+        {dayNames.map((d, i) => (
+          <span
+            key={i}
+            className="font-medium text-[#F5B8CE]/85 tracking-wider drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)]"
+          >
+            {d}
+          </span>
+        ))}
+        {cells.map((day, idx) => {
+          const isToday = isCurrentMonth && day === today.getDate();
+          return (
+            <span
+              key={idx}
+              className={`mx-auto w-[22px] h-[22px] xl:w-6 xl:h-6 flex items-center justify-center rounded-full tabular-nums text-[10.5px] xl:text-[11px] transition-colors ${day === null
+                ? ''
+                : isToday
+                  ? 'bg-[#F7B2C9] text-[#3B1826] font-semibold shadow-sm'
+                  : 'text-[#FFF5F8]/90 hover:bg-white/15 font-normal desktop-label'
+                }`}
+            >
+              {day ?? ''}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function DesktopOS({
   activeApp,
   setActiveApp,
@@ -161,9 +239,9 @@ export default function DesktopOS({
       </header>
 
       {/* Main Desktop Workspace */}
-      <div className="relative flex-1 flex items-start justify-between px-8 lg:px-14 pt-8 pb-4 overflow-hidden">
-        {/* Left Hero & Tech Stack Directly on Wallpaper (No Box) */}
-        <div className="w-full max-w-[640px] flex flex-col">
+      <div className="relative flex-1 flex flex-wrap lg:flex-nowrap items-start justify-between gap-4 lg:gap-6 px-5 md:px-6 lg:px-12 pt-6 md:pt-8 lg:pt-10 pb-24 overflow-y-auto lg:overflow-hidden">
+        {/* Left Hero & Tech Stack Unified (Languages, Tools, Frameworks kept together, borderless over wallpaper) */}
+        <div className="order-1 w-full md:w-[320px] lg:w-full lg:max-w-[380px] xl:max-w-[420px] flex flex-col shrink-0">
           <div className="flex items-center gap-4">
             <div className="avatar-shine-sweep rounded-full overflow-hidden ring-2 ring-white/30 shadow-[0_8px_24px_rgba(0,0,0,0.4)] shrink-0">
               <AvatarIllustration size="hero-lg" shape="circle" className="border-0" />
@@ -181,44 +259,7 @@ export default function DesktopOS({
             </div>
           </div>
 
-          {/* Primary Action Pills */}
-          <div className="mt-4 flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setActiveApp('project')}
-              className="os-press relative overflow-hidden rounded-full bg-gradient-to-b from-[#34C759] to-[#1E9B40] hover:from-[#3CD162] hover:to-[#22A846] border border-white/30 px-4 py-1.5 text-[12px] font-semibold text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.55),0_4px_12px_rgba(0,0,0,0.3)]"
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/30 to-transparent rounded-t-full"
-              />
-              <span className="relative z-10">Lihat Project</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveApp('sertifikat')}
-              className="os-press relative overflow-hidden rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 px-4 py-1.5 text-[12px] font-semibold text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_4px_12px_rgba(0,0,0,0.22)]"
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/20 to-transparent rounded-t-full"
-              />
-              <span className="relative z-10">Sertifikat</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onExternalLink(socialLinks.gmail)}
-              className="os-press relative overflow-hidden rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 px-4 py-1.5 text-[12px] font-semibold text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_4px_12px_rgba(0,0,0,0.22)]"
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/20 to-transparent rounded-t-full"
-              />
-              <span className="relative z-10">Kontak saya</span>
-            </button>
-          </div>
-
-          <p className="mt-3 text-[11.5px] text-white/65 desktop-label">
+          <p className="mt-4 text-[11.5px] text-white/65 desktop-label">
             Tip: klik ikon di sebelah kanan, atau gunakan Dock di bawah.
           </p>
 
@@ -279,10 +320,152 @@ export default function DesktopOS({
           </div>
         </div>
 
-        {/* Right Side macOS Desktop Icons (Clean over wallpaper) */}
+        {/* Staggered Bento Collage: Top-Right on Tablet, Center on Desktop */}
+        <div className="order-2 lg:order-2 grid grid-cols-[1fr_1.22fr_1fr] gap-2 lg:gap-2.5 xl:gap-3.5 w-full md:w-[375px] lg:w-[440px] xl:w-[520px] shrink-0 self-start items-start">
+          {/* Kolom 1: Kotak Besar 1 + 2 Kotak Setengah + Persegi Panjang 2 + Kotak Besar 4 */}
+          <div className="flex flex-col gap-2.5 xl:gap-3">
+            {/* Kotak Besar 1 */}
+            <div
+              className={`w-full overflow-hidden ${profileData.desktopPhotos?.[0]?.imageUrl
+                ? 'rounded-[20px] shadow-[0_10px_28px_rgba(0,0,0,0.3)]'
+                : 'aspect-square ios-dark-widget rounded-[20px]'
+                }`}
+            >
+              {profileData.desktopPhotos?.[0]?.imageUrl && (
+                <img
+                  src={profileData.desktopPhotos[0].imageUrl}
+                  alt="Widget Foto 1"
+                  className="w-full h-auto block"
+                />
+              )}
+            </div>
+
+            {/* 2 Kotak Setengah Ukuran Kotak Besar */}
+            <div className="grid grid-cols-2 gap-2.5">
+              <div
+                className={`w-full overflow-hidden ${profileData.desktopPhotos?.[1]?.imageUrl
+                  ? 'rounded-[14px] shadow-[0_6px_18px_rgba(0,0,0,0.28)]'
+                  : 'aspect-square ios-dark-widget rounded-[14px]'
+                  }`}
+              >
+                {profileData.desktopPhotos?.[1]?.imageUrl && (
+                  <img
+                    src={profileData.desktopPhotos[1].imageUrl}
+                    alt="Widget Foto 2"
+                    className="w-full h-auto block"
+                  />
+                )}
+              </div>
+              <div
+                className={`w-full overflow-hidden ${profileData.desktopPhotos?.[2]?.imageUrl
+                  ? 'rounded-[14px] shadow-[0_6px_18px_rgba(0,0,0,0.28)]'
+                  : 'aspect-square ios-dark-widget rounded-[14px]'
+                  }`}
+              >
+                {profileData.desktopPhotos?.[2]?.imageUrl && (
+                  <img
+                    src={profileData.desktopPhotos[2].imageUrl}
+                    alt="Widget Foto 3"
+                    className="w-full h-auto block"
+                  />
+                )}
+              </div>
+            </div>
+
+            {/* Kotak Persegi Panjang 2 */}
+            <div
+              className={`w-full overflow-hidden ${profileData.desktopPhotos?.[7]?.imageUrl
+                ? 'rounded-[16px] shadow-[0_8px_22px_rgba(0,0,0,0.28)]'
+                : 'h-12 xl:h-14 ios-dark-widget rounded-[16px]'
+                }`}
+            >
+              {profileData.desktopPhotos?.[7]?.imageUrl && (
+                <img
+                  src={profileData.desktopPhotos[7].imageUrl}
+                  alt="Widget Persegi Panjang 2"
+                  className="w-full h-auto block"
+                />
+              )}
+            </div>
+
+            {/* Kotak Besar 4 */}
+            <div
+              className={`w-full overflow-hidden ${profileData.desktopPhotos?.[5]?.imageUrl
+                ? 'rounded-[20px] shadow-[0_10px_28px_rgba(0,0,0,0.3)]'
+                : 'aspect-square ios-dark-widget rounded-[20px]'
+                }`}
+            >
+              {profileData.desktopPhotos?.[5]?.imageUrl && (
+                <img
+                  src={profileData.desktopPhotos[5].imageUrl}
+                  alt="Widget Foto 6"
+                  className="w-full h-auto block"
+                />
+              )}
+            </div>
+          </div>
+
+          {/* Kolom 2: Kalender Pink Tanpa Kotak + Kotak Besar 3 */}
+          <div className="flex flex-col gap-2.5 xl:gap-3">
+            <CalendarWidget />
+
+            {/* Kotak Besar 3 */}
+            <div
+              className={`w-full overflow-hidden ${profileData.desktopPhotos?.[4]?.imageUrl
+                ? 'rounded-[20px] shadow-[0_10px_28px_rgba(0,0,0,0.3)]'
+                : 'aspect-square ios-dark-widget rounded-[20px]'
+                }`}
+            >
+              {profileData.desktopPhotos?.[4]?.imageUrl && (
+                <img
+                  src={profileData.desktopPhotos[4].imageUrl}
+                  alt="Widget Foto 5"
+                  className="w-full h-auto block"
+                />
+              )}
+            </div>
+          </div>
+
+          {/* Kolom 3: Persegi Panjang 1 + Kotak Besar 2 */}
+          <div className="flex flex-col gap-2.5 xl:gap-3">
+            {/* Kotak Persegi Panjang 1 */}
+            <div
+              className={`w-full overflow-hidden ${profileData.desktopPhotos?.[6]?.imageUrl
+                ? 'rounded-[16px] shadow-[0_8px_22px_rgba(0,0,0,0.28)]'
+                : 'h-12 xl:h-14 ios-dark-widget rounded-[16px]'
+                }`}
+            >
+              {profileData.desktopPhotos?.[6]?.imageUrl && (
+                <img
+                  src={profileData.desktopPhotos[6].imageUrl}
+                  alt="Widget Persegi Panjang 1"
+                  className="w-full h-auto block"
+                />
+              )}
+            </div>
+
+            {/* Kotak Besar 2 */}
+            <div
+              className={`w-full overflow-hidden ${profileData.desktopPhotos?.[3]?.imageUrl
+                ? 'rounded-[20px] shadow-[0_10px_28px_rgba(0,0,0,0.3)]'
+                : 'aspect-square ios-dark-widget rounded-[20px]'
+                }`}
+            >
+              {profileData.desktopPhotos?.[3]?.imageUrl && (
+                <img
+                  src={profileData.desktopPhotos[3].imageUrl}
+                  alt="Widget Foto 4"
+                  className="w-full h-auto block"
+                />
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* macOS Desktop Icons: 2 Horizontal Rows at Bottom on Tablet, Right Column on Desktop */}
         <div
           aria-label="Desktop Icons"
-          className="grid grid-cols-2 gap-x-7 gap-y-5 content-start self-start pt-1"
+          className="order-3 lg:order-3 w-full lg:w-auto grid grid-cols-3 lg:grid-cols-2 gap-x-6 lg:gap-x-7 gap-y-4 lg:gap-y-5 content-start justify-items-center self-start mt-2 lg:-mt-2 shrink-0"
         >
           {desktopIcons.map((item) => (
             <button
@@ -297,11 +480,13 @@ export default function DesktopOS({
               }}
               className="os-press group flex flex-col items-center gap-1.5 p-2 rounded-xl hover:bg-white/15 transition-colors focus:outline-none"
             >
-              <SquircleIcon
-                appId={item.id}
-                size="desktop"
-                useMacNative={item.useMacNative}
-              />
+              <div className="h-[78px] flex items-center justify-center">
+                <SquircleIcon
+                  appId={item.id}
+                  size="desktop"
+                  useMacNative={item.useMacNative}
+                />
+              </div>
               <span className="desktop-label inline-flex items-center gap-0.5 text-[11.5px] font-medium text-white px-1.5 py-0.5 rounded">
                 {item.label}
                 {item.type === 'external' && (

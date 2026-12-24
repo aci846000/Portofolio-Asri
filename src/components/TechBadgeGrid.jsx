@@ -473,37 +473,37 @@ export function TechTile({ item, size = 'md' }) {
 
 export default function TechBadgeGrid() {
   return (
-    <div className="flex flex-col gap-3">
-      {/* Card 1: LANGUAGES & WEB */}
-      <section className="rounded-[22px] ios-dark-widget p-3.5">
-        <p className="relative z-10 text-[10px] font-semibold tracking-wider uppercase text-[#1D1D1F]/70 mb-2.5">
+    <div className="flex flex-col gap-5 px-1 pt-2 pb-4">
+      {/* LANGUAGES & WEB (Borderless over wallpaper) */}
+      <section>
+        <p className="text-[10.5px] font-semibold tracking-wider uppercase text-white/75 mb-2.5 desktop-label">
           LANGUAGES &amp; WEB
         </p>
-        <div className="relative z-10 grid grid-cols-6 gap-2 justify-items-center">
+        <div className="grid grid-cols-6 gap-2.5 justify-items-center">
           {LANGUAGES_WEB.map((item) => (
             <TechTile key={item.name} item={item} />
           ))}
         </div>
       </section>
 
-      {/* Card 2: TOOLS */}
-      <section className="rounded-[22px] ios-dark-widget p-3.5">
-        <p className="relative z-10 text-[10px] font-semibold tracking-wider uppercase text-[#1D1D1F]/70 mb-2.5">
+      {/* TOOLS (Borderless over wallpaper) */}
+      <section>
+        <p className="text-[10.5px] font-semibold tracking-wider uppercase text-white/75 mb-2.5 desktop-label">
           TOOLS
         </p>
-        <div className="relative z-10 grid grid-cols-6 gap-2 justify-items-center">
+        <div className="grid grid-cols-6 gap-2.5 justify-items-center">
           {TOOLS_LIST.map((item) => (
             <TechTile key={item.name} item={item} />
           ))}
         </div>
       </section>
 
-      {/* Card 3: FRAMEWORKS & STACK */}
-      <section className="rounded-[22px] ios-dark-widget p-3.5">
-        <p className="relative z-10 text-[10px] font-semibold tracking-wider uppercase text-[#1D1D1F]/70 mb-2.5">
+      {/* FRAMEWORKS & STACK (Borderless over wallpaper, same spacing as others) */}
+      <section>
+        <p className="text-[10.5px] font-semibold tracking-wider uppercase text-white/75 mb-2.5 desktop-label">
           FRAMEWORKS &amp; STACK
         </p>
-        <div className="relative z-10 grid grid-cols-4 gap-x-2 gap-y-3 justify-items-center">
+        <div className="grid grid-cols-6 gap-x-2.5 gap-y-3 justify-items-center">
           {CORE_FRAMEWORKS.map((item) => (
             <a
               key={item.name}
@@ -514,13 +514,13 @@ export default function TechBadgeGrid() {
               className="os-press cursor-pointer flex flex-col items-center gap-1"
             >
               <div
-                className={`w-10 h-10 rounded-[11px] bg-gradient-to-b ${item.gradient} shadow-sm ring-1 ring-white/15 flex items-center justify-center text-white font-bold ${
+                className={`w-11 h-11 rounded-[12px] bg-gradient-to-b ${item.gradient} shadow-sm ring-1 ring-white/20 flex items-center justify-center text-white font-bold ${
                   item.small ? 'text-[9px]' : 'text-xs'
                 }`}
               >
                 {item.render ? item.render() : item.short}
               </div>
-              <span className="text-[9.5px] font-semibold text-[#1D1D1F] text-center leading-tight">
+              <span className="text-[9px] font-medium text-white/95 text-center leading-tight desktop-label truncate max-w-[52px]">
                 {item.name}
               </span>
             </a>

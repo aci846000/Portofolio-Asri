@@ -21,8 +21,8 @@
 
 /* Desktop / Tablet Wallpaper */
 .bg-macos-wallpaper {
-  background-color: #2b1426;
-  background-image: url('/assets/bg-pink-tab.jpg?v=4');
+  background-color: #1c2b3a;
+  background-image: url('/assets/bg-wavy-tab.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -30,8 +30,8 @@
 
 /* Mobile Wallpaper */
 .bg-ios-dark-wallpaper {
-  background-color: #2b1426;
-  background-image: url('/assets/bg-pink-phone.jpg?v=4');
+  background-color: #1c2b3a;
+  background-image: url('/assets/bg-wavy-phone.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
