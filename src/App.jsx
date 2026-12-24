@@ -2,6 +2,7 @@ import React, { useState, useRef, lazy, Suspense } from 'react';
 import StatusBar from './components/StatusBar';
 import HomeScreen from './components/HomeScreen';
 import DesktopOS from './components/DesktopOS';
+import SplashScreen from './components/SplashScreen';
 
 const ProjectsApp = lazy(() => import('./components/apps/ProjectsApp'));
 const CertificatesApp = lazy(() => import('./components/apps/CertificatesApp'));
@@ -12,6 +13,7 @@ const CVModal = lazy(() => import('./components/apps/CVModal'));
 
 export default function App() {
   const [activeApp, setActiveApp] = useState(null); // null = Home / Desktop
+  const [showSplash, setShowSplash] = useState(true);
   const [batterySaver, setBatterySaver] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const toastTimerRef = useRef(null);
@@ -73,6 +75,7 @@ export default function App() {
 
   return (
     <main className="min-h-[100dvh] w-full">
+      {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
       {/* Global Toast Notification */}
       {toastMessage && (
         <div

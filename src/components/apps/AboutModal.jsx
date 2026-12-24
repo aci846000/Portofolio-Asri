@@ -41,7 +41,7 @@ export default function AboutModal({ onBack, onOpenProjects, hideHeader = false 
   return (
     <div className="flex-1 flex flex-col bg-[#F4F1EA] text-[#141414] animate-app-open overflow-hidden">
       {!hideHeader && (
-        <InAppHeader title="Tentang Saya" subtitle="Asri Hartini — 2026" onBack={onBack} />
+        <InAppHeader title="Tentang Saya" subtitle="Asri Hartini" onBack={onBack} />
       )}
 
       <div className="flex-1 overflow-y-auto no-scrollbar">
@@ -52,7 +52,7 @@ export default function AboutModal({ onBack, onOpenProjects, hideHeader = false 
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#141414]/80 flex items-center gap-1.5">
                 <span className="inline-block w-2.5 h-2.5 rounded-full border border-[#141414] bg-[#BEF264]" />
-                AVAILABLE FOR SELECTED WORK / 2026
+                AVAILABLE FOR SELECTED WORK
               </p>
 
               <h1 className="mt-4 font-display font-black uppercase tracking-tight leading-[0.94] text-[36px] sm:text-[44px] text-[#141414]">
@@ -96,7 +96,7 @@ export default function AboutModal({ onBack, onOpenProjects, hideHeader = false 
             <div className="w-full max-w-[200px] bg-white border border-[#141414] shadow-[4px_4px_0_#141414] p-2.5">
               <div className="flex items-center justify-between font-mono text-[8.5px] font-bold uppercase tracking-wider text-[#141414] pb-1.5 border-b border-[#141414]">
                 <span>CREATIVE ID</span>
-                <span>NO. 0026</span>
+                <span>NO. 01</span>
               </div>
 
               <div className="relative mt-2 aspect-[4/4.2] border border-[#141414] overflow-hidden bg-[#F4F1EA]">
@@ -162,7 +162,7 @@ export default function AboutModal({ onBack, onOpenProjects, hideHeader = false 
         <section className="bg-[#141414] text-white border-b border-[#141414]">
           <div className="px-5 py-2.5 border-b border-white/20 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-white/80">
             <span>02 / INDEPENDENT VISUAL GALLERY</span>
-            <span>POSTER / 2026</span>
+            <span>POSTER</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12">

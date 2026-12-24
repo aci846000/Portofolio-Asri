@@ -1,5 +1,5 @@
-@tailwind base;
 @tailwind components;
+@tailwind base;
 @tailwind utilities;
 
 @layer base {
@@ -154,6 +154,25 @@
   transform: translateX(-140%) rotate(25deg);
   animation: avatarShine 3.6s ease-in-out infinite;
   pointer-events: none;
+}
+
+@keyframes marqueeSeamless {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-seamless {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: marqueeSeamless 48s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 @media print {
