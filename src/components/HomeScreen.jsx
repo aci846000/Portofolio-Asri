@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FileText, FolderKanban, Code2, Layers } from 'lucide-react';
 import AvatarIllustration from './AvatarIllustration';
 import BentoCollage from './BentoCollage';
@@ -15,6 +15,10 @@ export default function HomeScreen({ onOpenApp, onExternalLink }) {
   const [activePage, setActivePage] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const trackRef = useRef(null);
+  const activePageRef = useRef(0);
+  const dragOffsetRef = useRef(0);
+  const wheelLockRef = useRef(0);
   const dragRef = useRef({
     active: false,
     x: 0,
@@ -23,6 +27,10 @@ export default function HomeScreen({ onOpenApp, onExternalLink }) {
     time: 0,
     didDrag: false,
   });
+
+  useEffect(() => {
+    activePageRef.current = activePage;
+  }, [activePage]);
 
   const page1Apps = [
     { id: 'project', label: 'Project', type: 'internal' },
@@ -35,71 +43,110 @@ export default function HomeScreen({ onOpenApp, onExternalLink }) {
     { id: 'github', label: 'GitHub', type: 'external', link: socialLinks.github },
   ];
 
-  const wheelLockRef = useRef(0);
+  // Attach non-passive touch listeners so horizontal swipe never gets cancelled by browser pan
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
 
-  const handlePointerDown = (e) => {
-    if (e.button !== 0 && e.pointerType === 'mouse') return;
-    dragRef.current = {
-      active: true,
-      x: e.clientX,
-      y: e.clientY,
-      locked: null,
-      time: Date.now(),
-      didDrag: false,
-      pointerId: e.pointerId,
+    const startDrag = (clientX, clientY) => {
+      dragOffsetRef.current = 0;
+      dragRef.current = {
+        active: true,
+        x: clientX,
+        y: clientY,
+        locked: null,
+        time: Date.now(),
+        didDrag: false,
+      };
     };
-  };
 
-  const handlePointerMove = (e) => {
-    if (!dragRef.current.active) return;
-    const dx = e.clientX - dragRef.current.x;
-    const dy = e.clientY - dragRef.current.y;
+    const moveDrag = (clientX, clientY, preventDefaultFn) => {
+      if (!dragRef.current.active) return;
+      const dx = clientX - dragRef.current.x;
+      const dy = clientY - dragRef.current.y;
 
-    if (dragRef.current.locked === null) {
-      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
-        dragRef.current.locked = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-        if (dragRef.current.locked === 'x') {
-          dragRef.current.didDrag = true;
-          setIsDragging(true);
-          try {
-            e.currentTarget.setPointerCapture(e.pointerId);
-          } catch {}
+      if (dragRef.current.locked === null) {
+        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+          dragRef.current.locked = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+          if (dragRef.current.locked === 'x') {
+            dragRef.current.didDrag = true;
+            setIsDragging(true);
+          }
         }
       }
-    }
 
-    if (dragRef.current.locked === 'x') {
-      const atEdge = (activePage === 0 && dx > 0) || (activePage === 1 && dx < 0);
-      setDragOffset(atEdge ? dx * 0.28 : dx);
-    }
-  };
-
-  const handlePointerEnd = (e) => {
-    if (!dragRef.current.active) return;
-    if (dragRef.current.locked === 'x') {
-      const elapsed = Date.now() - dragRef.current.time;
-      const velocity = Math.abs(dragOffset) / Math.max(elapsed, 1);
-      if (dragOffset < -35 || (dragOffset < -14 && velocity > 0.3)) {
-        setActivePage(1);
-      } else if (dragOffset > 35 || (dragOffset > 14 && velocity > 0.3)) {
-        setActivePage(0);
+      if (dragRef.current.locked === 'x') {
+        if (preventDefaultFn) preventDefaultFn();
+        const page = activePageRef.current;
+        const atEdge = (page === 0 && dx > 0) || (page === 1 && dx < 0);
+        const nextOffset = atEdge ? dx * 0.25 : dx;
+        dragOffsetRef.current = nextOffset;
+        setDragOffset(nextOffset);
       }
-      try {
-        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-          e.currentTarget.releasePointerCapture(e.pointerId);
+    };
+
+    const endDrag = () => {
+      if (!dragRef.current.active) return;
+      if (dragRef.current.locked === 'x') {
+        const offset = dragOffsetRef.current;
+        const elapsed = Date.now() - dragRef.current.time;
+        const velocity = Math.abs(offset) / Math.max(elapsed, 1);
+        const page = activePageRef.current;
+        if (page === 0 && (offset < -35 || (offset < -14 && velocity > 0.28))) {
+          setActivePage(1);
+        } else if (page === 1 && (offset > 35 || (offset > 14 && velocity > 0.28))) {
+          setActivePage(0);
         }
-      } catch {}
-    }
-    dragRef.current.active = false;
-    dragRef.current.locked = null;
-    setDragOffset(0);
-    setIsDragging(false);
-  };
+      }
+      dragRef.current.active = false;
+      dragRef.current.locked = null;
+      dragOffsetRef.current = 0;
+      setDragOffset(0);
+      setIsDragging(false);
+    };
+
+    const onTouchStart = (e) => {
+      if (e.touches.length !== 1) return;
+      startDrag(e.touches[0].clientX, e.touches[0].clientY);
+    };
+    const onTouchMove = (e) => {
+      if (e.touches.length !== 1) return;
+      moveDrag(e.touches[0].clientX, e.touches[0].clientY, () => e.preventDefault());
+    };
+    const onTouchEnd = () => endDrag();
+
+    const onMouseDown = (e) => {
+      if (e.button !== 0) return;
+      startDrag(e.clientX, e.clientY);
+    };
+    const onMouseMove = (e) => {
+      moveDrag(e.clientX, e.clientY);
+    };
+    const onMouseUp = () => endDrag();
+
+    el.addEventListener('touchstart', onTouchStart, { passive: true });
+    el.addEventListener('touchmove', onTouchMove, { passive: false });
+    el.addEventListener('touchend', onTouchEnd, { passive: true });
+    el.addEventListener('touchcancel', onTouchEnd, { passive: true });
+    el.addEventListener('mousedown', onMouseDown);
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mouseup', onMouseUp);
+
+    return () => {
+      el.removeEventListener('touchstart', onTouchStart);
+      el.removeEventListener('touchmove', onTouchMove);
+      el.removeEventListener('touchend', onTouchEnd);
+      el.removeEventListener('touchcancel', onTouchEnd);
+      el.removeEventListener('mousedown', onMouseDown);
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mouseup', onMouseUp);
+    };
+  }, []);
 
   const handleWheel = (e) => {
     const now = Date.now();
     if (now - wheelLockRef.current < 350) return;
-    if (Math.abs(e.deltaX) > 22 && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+    if (Math.abs(e.deltaX) > 20 && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
       if (e.deltaX > 0 && activePage === 0) {
         wheelLockRef.current = now;
         setActivePage(1);
@@ -119,6 +166,7 @@ export default function HomeScreen({ onOpenApp, onExternalLink }) {
   };
 
   const goToPage = (pageIdx) => {
+    dragOffsetRef.current = 0;
     setDragOffset(0);
     setIsDragging(false);
     setActivePage(pageIdx);
@@ -128,17 +176,14 @@ export default function HomeScreen({ onOpenApp, onExternalLink }) {
     <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
       {/* Smooth GPU-Accelerated Swipeable Pages Container */}
       <div
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerEnd}
-        onPointerCancel={handlePointerEnd}
+        ref={trackRef}
         onWheel={handleWheel}
         onClickCapture={handleClickCapture}
         style={{
           transform: `translate3d(calc(-${activePage * 100}% + ${dragOffset}px), 0, 0)`,
           transition: isDragging
             ? 'none'
-            : 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
+            : 'transform 440ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
         className="flex-1 min-h-0 flex will-change-transform touch-pan-y select-none [&_img]:pointer-events-none"
       >
