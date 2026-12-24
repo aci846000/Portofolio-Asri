@@ -92,11 +92,6 @@ export default function AboutModal({ onBack, onOpenProjects, hideHeader = false 
                 'radial-gradient(circle at 20% 20%, #F9A8D4 0%, #C084FC 45%, #BEF264 100%)',
             }}
           >
-            {/* Tilted Lime Sticker */}
-            <div className="absolute top-3 right-3 rotate-6 rounded-md border border-[#141414] bg-[#BEF264] px-2 py-0.5 font-mono text-[9px] font-bold uppercase text-[#141414] shadow-[2px_2px_0_#141414]">
-              CREATIVE ID ↗
-            </div>
-
             {/* Creative ID Card */}
             <div className="w-full max-w-[200px] bg-white border border-[#141414] shadow-[4px_4px_0_#141414] p-2.5">
               <div className="flex items-center justify-between font-mono text-[8.5px] font-bold uppercase tracking-wider text-[#141414] pb-1.5 border-b border-[#141414]">
@@ -143,15 +138,24 @@ export default function AboutModal({ onBack, onOpenProjects, hideHeader = false 
           </div>
         </section>
 
-        {/* Marquee / Ribbon Bar */}
-        <div className="bg-[#141414] text-white py-2 px-4 border-b border-white/15 overflow-hidden">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] whitespace-nowrap flex items-center justify-center gap-3 flex-wrap">
-            <span>LOGIC MEETS BEAUTY</span>
-            <span className="text-[#BEF264]">✳</span>
-            <span>FAST &amp; RESPONSIVE</span>
-            <span className="text-[#BEF264]">✳</span>
-            <span>BUILT TO CONNECT</span>
-          </p>
+        {/* Seamless 1-Line Green Marquee Ribbon Bar */}
+        <div className="bg-[#BEF264] text-[#141414] py-2 border-b border-[#141414] overflow-hidden select-none">
+          <div className="animate-marquee-seamless font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] whitespace-nowrap">
+            {[0, 1].map((dup) => (
+              <div key={dup} className="flex items-center shrink-0">
+                {[0, 1, 2, 3].map((rep) => (
+                  <span key={rep} className="inline-flex items-center gap-3 pr-3">
+                    <span>LOGIC MEETS BEAUTY</span>
+                    <span>✳</span>
+                    <span>FAST &amp; RESPONSIVE</span>
+                    <span>✳</span>
+                    <span>BUILT TO CONNECT</span>
+                    <span>✳</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* 2. INDEPENDENT VISUAL GALLERY */}
@@ -264,9 +268,8 @@ export default function AboutModal({ onBack, onOpenProjects, hideHeader = false 
                 {EXPERIENCES.map((exp, idx) => (
                   <div
                     key={exp.company}
-                    className={`relative ${
-                      idx > 0 ? 'pt-5 border-t border-[#141414]' : ''
-                    }`}
+                    className={`relative ${idx > 0 ? 'pt-5 border-t border-[#141414]' : ''
+                      }`}
                   >
                     <span className="absolute -left-[27px] top-0 bg-[#F4F1EA] text-[#8B5CF6] text-[14px] leading-none">
                       ✳
